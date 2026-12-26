@@ -4,6 +4,8 @@
 
 One simple command to scrape any web page into clean text, tables or images. It works with several open source scraping tools, so you can switch tools without changing your work.
 
+<img src="docs/demo.gif" width="480" alt="A shop page turned into a table with one command, then into clean text">
+
 ```bash
 pip install "naom-scraper @ git+https://github.com/TechNaom/naom-scraper"
 naom-scraper get https://example.com

@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
-authors = [{ name = "Manohar Papasani, TechNaom R&D AI Labs" }]
+authors = [{ name = "Manohar Papasani, TechNaom AI R&D Lab" }]
 dependencies = ["httpx>=0.27", "lxml>=5", "cssselect>=1.2", "markdownify>=0.13", "protego>=0.3"]
 
 [project.optional-dependencies]

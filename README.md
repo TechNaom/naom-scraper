@@ -1,6 +1,11 @@
+<a href="https://github.com/TechNaom"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/brand/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/brand/logo-light.svg" alt="TechNaom AI R&amp;D Lab" height="44">
+</picture></a>
+
 # naom-scraper
 
-**By TechNaom R&D AI Labs**
+**By TechNaom AI R&D Lab**
 
 One simple command to scrape any web page into clean text, tables or images. It works with several open source scraping tools, so you can switch tools without changing your work.
 

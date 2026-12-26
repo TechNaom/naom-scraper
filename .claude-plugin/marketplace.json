@@ -1,0 +1,16 @@
+{
+  "name": "naom-scraper",
+  "owner": {
+    "name": "TechNaom AI R&D Lab"
+  },
+  "metadata": {
+    "description": "Ask Claude to turn a web page into clean text, a table or saved pictures."
+  },
+  "plugins": [
+    {
+      "name": "naom-scraper",
+      "source": "./",
+      "description": "Ask Claude to turn a web page into clean text, a table or saved pictures."
+    }
+  ]
+}

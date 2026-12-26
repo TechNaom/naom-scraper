@@ -98,7 +98,20 @@ naom-scraper get https://example.com -e crawl4ai -o page.md
 | `answered 403` or `429` | The site refused, or you asked too often | Stop. Try later with a longer gap, such as `--delay 5` |
 | `CSV needs --field, and nothing matched` | The class names are wrong, or the page uses JavaScript | Check step 4, then step 5 |
 
-## 7. Update to the newest version
+## 7. Use it from Claude Code
+
+Type these inside Claude Code, one time:
+
+```text
+/plugin marketplace add TechNaom/naom-scraper
+/plugin install naom-scraper@naom-scraper
+```
+
+Restart Claude Code. Then just ask: *"Make an Excel table of the names and prices on this page: https://books.toscrape.com"*
+
+Do step 1 first, because the plugin uses the same command.
+
+## 8. Update to the newest version
 
 ```
 python -m pip install --upgrade --force-reinstall --no-deps https://github.com/TechNaom/naom-scraper/archive/refs/heads/main.zip

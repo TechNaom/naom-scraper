@@ -86,7 +86,7 @@ def main(argv=None) -> int:
     if pages:
         try:
             if a.output:
-                # Excel needs the "-sig" mark to read ₹ and Telugu correctly
+                # Excel needs the "-sig" mark to read ₹ and other special characters correctly
                 enc = "utf-8-sig" if a.format == "csv" else "utf-8"
                 with open(a.output, "w", encoding=enc, newline="") as out:
                     _write(pages, a.format, out)

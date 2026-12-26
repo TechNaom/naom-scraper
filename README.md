@@ -1,5 +1,7 @@
 # Scraper
 
+**By TechNaom R&D AI Labs**
+
 Get web pages as clean text, data or pictures. One simple command that works with several open source scraping tools, so you can switch tools without changing your work.
 
 ```bash

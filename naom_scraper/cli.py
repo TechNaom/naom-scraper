@@ -30,6 +30,9 @@ def _write(pages, fmt, out):
 
 
 def main(argv=None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # Windows screens often cannot show signs such as ₹ without this
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(prog="naom-scraper", description="Get web pages as clean text, data or pictures.",
                                  epilog="Includes software developed by UncleCode as part of the Crawl4AI project "
                                         "(https://github.com/unclecode/crawl4ai). All licences: THIRD_PARTY_LICENSES.md")
@@ -83,7 +86,9 @@ def main(argv=None) -> int:
     if pages:
         try:
             if a.output:
-                with open(a.output, "w", encoding="utf-8", newline="") as out:
+                # Excel needs the "-sig" mark to read ₹ and Telugu correctly
+                enc = "utf-8-sig" if a.format == "csv" else "utf-8"
+                with open(a.output, "w", encoding=enc, newline="") as out:
                     _write(pages, a.format, out)
                 print(f"Saved {len(pages)} page(s) to {a.output}", file=sys.stderr)
             else:

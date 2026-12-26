@@ -11,6 +11,8 @@ pip install "naom-scraper @ git+https://github.com/TechNaom/naom-scraper"
 naom-scraper get https://example.com
 ```
 
+**New to this?** Follow the [step by step guide](docs/HOW-TO-USE.md), made for beginners on Windows and Mac. Or [watch the 28 second video](docs/naom-scraper-demo.mp4).
+
 ## What you can do
 
 **Read a page as clean text**
@@ -22,8 +24,7 @@ naom-scraper get https://example.com -o page.md
 **Make a table from a list on a page**
 
 ```bash
-naom-scraper get https://books.toscrape.com --each "article.product_pod" \
-  --field "name=h3 a@title" --field "price=.price_color" -f csv -o books.csv
+naom-scraper get https://books.toscrape.com --each "article.product_pod" --field "name=h3 a@title" --field "price=.price_color" -f csv -o books.csv
 ```
 
 `--each` is the block that repeats. `--field` is a name and a CSS selector. Add `@` for an attribute, such as `a@href`.
@@ -43,7 +44,7 @@ naom-scraper crawl https://example.com --max-pages 50 -f json -o site.json
 **Ask in plain words** (needs an AI model, a free local one works)
 
 ```bash
-export SCRAPER_AI_MODEL=ollama/llama3.2
+export SCRAPER_AI_MODEL=ollama/llama3.2        # Windows PowerShell: $env:SCRAPER_AI_MODEL="ollama/llama3.2"
 naom-scraper get https://example.com --ask "List every product with its price"
 ```
 

@@ -117,7 +117,8 @@ def test_javascript_page(site):
 def test_command_line(site, tmp_path, capsys):
     f = tmp_path / "out.csv"
     assert main(["get", site + "/", "--each", ".item", "--field", "name=h2", "--field", "price=.price", "-f", "csv", "-o", str(f)]) == 0
-    assert [r["price"] for r in csv.DictReader(f.open(encoding="utf-8"))] == ["₹40", "₹90"]
+    assert [r["price"] for r in csv.DictReader(f.open(encoding="utf-8-sig"))] == ["₹40", "₹90"]
+    assert f.read_bytes().startswith(b"\xef\xbb\xbf"), "Excel needs this mark"
     j = tmp_path / "out.json"
     assert main(["crawl", site + "/", "--delay", "0", "-f", "json", "-o", str(j)]) == 0
     assert len(json.loads(j.read_text(encoding="utf-8"))) == 3

@@ -5,7 +5,7 @@ from urllib.parse import urldefrag, urljoin
 from lxml import html as lhtml
 from markdownify import markdownify
 
-DROP = "//script|//style|//noscript|//template|//svg|//iframe"
+DROP = "//head|//title|//script|//style|//noscript|//template|//svg|//iframe"
 
 
 def _tree(html: str):

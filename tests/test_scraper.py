@@ -16,6 +16,10 @@ def test_page(site):
     assert site + "/small" in p.links
 
 
+def test_title_is_not_mixed_into_text(site):
+    assert scrape(site + "/small", delay=0).markdown == "small page"
+
+
 def test_fields(site):
     p = scrape(site + "/", fields={"name": "h2", "price": ".price", "link": "a@href", "none": ".nope"}, each=".item", delay=0)
     assert p.data == [{"name": "Small box", "price": "₹40", "link": "/small#x", "none": None},

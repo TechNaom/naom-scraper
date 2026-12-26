@@ -11,7 +11,7 @@ from protego import Protego
 
 from .errors import Blocked, NotAllowed, ScrapeError
 
-USER_AGENT = "scraper/0.1 (+https://github.com/TechNaom/scraper)"
+USER_AGENT = "naom-scraper/0.1 (+https://github.com/TechNaom/naom-scraper)"
 REFUSED = {401, 403, 407, 429, 451, 503}
 CHECK_PAGE = re.compile(
     r"<title>\s*(just a moment|attention required|access denied|verify you are human|robot check)"

@@ -30,7 +30,7 @@ def _write(pages, fmt, out):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="scraper", description="Get web pages as clean text, data or pictures.",
+    ap = argparse.ArgumentParser(prog="naom-scraper", description="Get web pages as clean text, data or pictures.",
                                  epilog="Includes software developed by UncleCode as part of the Crawl4AI project "
                                         "(https://github.com/unclecode/crawl4ai). All licences: THIRD_PARTY_LICENSES.md")
     sub = ap.add_subparsers(dest="cmd", required=True)

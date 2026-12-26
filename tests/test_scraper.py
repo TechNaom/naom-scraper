@@ -5,8 +5,8 @@ import time
 import pytest
 from conftest import H
 
-from scraper import Blocked, EngineMissing, NotAllowed, ScrapeError, crawl, engines, polite, save_images, scrape
-from scraper.cli import main
+from naom_scraper import Blocked, EngineMissing, NotAllowed, ScrapeError, crawl, engines, polite, save_images, scrape
+from naom_scraper.cli import main
 
 
 def test_page(site):

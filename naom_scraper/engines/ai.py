@@ -14,7 +14,7 @@ def ask(question: str, text: str):
         from scrapegraphai.graphs import SmartScraperGraph
     except ImportError as e:
         raise EngineMissing("'ai' is not installed. Run: pip install "
-                            "'scraper[ai] @ git+https://github.com/TechNaom/scraper'") from e
+                            "'naom-scraper[ai] @ git+https://github.com/TechNaom/naom-scraper'") from e
     os.environ.setdefault("SCRAPEGRAPHAI_TELEMETRY_ENABLED", "false")
     llm = {"model": model, "temperature": 0}
     if os.environ.get("SCRAPER_AI_KEY"):

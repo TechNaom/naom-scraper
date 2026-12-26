@@ -17,7 +17,7 @@ async def _main(url, user_agent, timeout, path):
     from crawlee.http_clients import HttpxHttpClient
     from crawlee.storage_clients import MemoryStorageClient
 
-    from scraper.engines._worker import save
+    from naom_scraper.engines._worker import save
 
     c = HttpCrawler(
         # plain headers with our own name, not a made-up browser

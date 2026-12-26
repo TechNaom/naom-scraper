@@ -3,7 +3,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from scraper import polite
+from naom_scraper import polite
 
 SHOP = """<html><head><title> Test  Shop </title></head><body><nav>MENU</nav><main><h1>Boxes</h1>
 <div class="item"><h2>Small box</h2><span class="price">₹40</span><a href="/small#x">See</a></div>

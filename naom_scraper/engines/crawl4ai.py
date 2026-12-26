@@ -13,7 +13,7 @@ def get(url, user_agent, timeout):
 async def _main(url, user_agent, timeout, path):
     from crawl4ai import AsyncWebCrawler, BrowserConfig, CacheMode, CrawlerRunConfig
 
-    from scraper.engines._worker import save
+    from naom_scraper.engines._worker import save
 
     browser = BrowserConfig(headless=True, user_agent=user_agent, enable_stealth=False, verbose=False)
     run = CrawlerRunConfig(cache_mode=CacheMode.BYPASS, page_timeout=int(float(timeout) * 1000), verbose=False,

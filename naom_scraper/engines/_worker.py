@@ -12,7 +12,7 @@ def run(module, url, user_agent, timeout):
     fd, path = tempfile.mkstemp(suffix=".json")
     os.close(fd)
     try:
-        p = subprocess.run([sys.executable, "-m", f"scraper.engines.{module}", url, user_agent, str(timeout), path],
+        p = subprocess.run([sys.executable, "-m", f"naom_scraper.engines.{module}", url, user_agent, str(timeout), path],
                            capture_output=True, text=True, timeout=timeout + 60)
         with open(path, encoding="utf-8") as f:
             raw = f.read()

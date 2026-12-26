@@ -14,7 +14,7 @@ def _main(url, user_agent, timeout, path):
     import scrapy
     from scrapy.crawler import CrawlerProcess
 
-    from scraper.engines._worker import save
+    from naom_scraper.engines._worker import save
 
     class One(scrapy.Spider):
         name = "one"

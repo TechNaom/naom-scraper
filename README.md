@@ -1,12 +1,12 @@
-# Scraper
+# naom-scraper
 
 **By TechNaom R&D AI Labs**
 
-Get web pages as clean text, data or pictures. One simple command that works with several open source scraping tools, so you can switch tools without changing your work.
+One simple command to scrape any web page into clean text, tables or images. It works with several open source scraping tools, so you can switch tools without changing your work.
 
 ```bash
-pip install "scraper @ git+https://github.com/TechNaom/scraper"
-scraper get https://example.com
+pip install "naom-scraper @ git+https://github.com/TechNaom/naom-scraper"
+naom-scraper get https://example.com
 ```
 
 ## What you can do
@@ -14,13 +14,13 @@ scraper get https://example.com
 **Read a page as clean text**
 
 ```bash
-scraper get https://example.com -o page.md
+naom-scraper get https://example.com -o page.md
 ```
 
 **Make a table from a list on a page**
 
 ```bash
-scraper get https://books.toscrape.com --each "article.product_pod" \
+naom-scraper get https://books.toscrape.com --each "article.product_pod" \
   --field "name=h3 a@title" --field "price=.price_color" -f csv -o books.csv
 ```
 
@@ -29,26 +29,26 @@ scraper get https://books.toscrape.com --each "article.product_pod" \
 **Save the pictures of a page**
 
 ```bash
-scraper get https://example.com --images pictures
+naom-scraper get https://example.com --images pictures
 ```
 
 **Read a whole site, up to a limit**
 
 ```bash
-scraper crawl https://example.com --max-pages 50 -f json -o site.json
+naom-scraper crawl https://example.com --max-pages 50 -f json -o site.json
 ```
 
 **Ask in plain words** (needs an AI model, a free local one works)
 
 ```bash
 export SCRAPER_AI_MODEL=ollama/llama3.2
-scraper get https://example.com --ask "List every product with its price"
+naom-scraper get https://example.com --ask "List every product with its price"
 ```
 
 **From Python**
 
 ```python
-from scraper import scrape, crawl
+from naom_scraper import scrape, crawl
 
 page = scrape("https://example.com")
 print(page.title, page.markdown, page.links, page.images)
@@ -56,7 +56,7 @@ print(page.title, page.markdown, page.links, page.images)
 
 ## Choose a tool
 
-Add `-e name` to any command. Run `scraper engines` to see which are ready.
+Add `-e name` to any command. Run `naom-scraper engines` to see which are ready.
 
 | Name | Built on | Use it for | Install |
 | --- | --- | --- | --- |
@@ -71,8 +71,8 @@ Add `-e name` to any command. Run `scraper engines` to see which are ready.
 To install with a tool, or with everything:
 
 ```bash
-pip install "scraper[crawl4ai] @ git+https://github.com/TechNaom/scraper"
-pip install "scraper[all] @ git+https://github.com/TechNaom/scraper"
+pip install "naom-scraper[crawl4ai] @ git+https://github.com/TechNaom/naom-scraper"
+pip install "naom-scraper[all] @ git+https://github.com/TechNaom/naom-scraper"
 ```
 
 If a page comes back empty, it is probably built with JavaScript. Try `-e crawl4ai`.
@@ -99,4 +99,4 @@ pip install -e ".[all,dev]"
 pytest
 ```
 
-Tests use a small website on your own computer. To add a tool, copy a file in `scraper/engines/`, give it a `get` function and add one line to `ENGINES` in `scraper/core.py`.
+Tests use a small website on your own computer. To add a tool, copy a file in `naom_scraper/engines/`, give it a `get` function and add one line to `ENGINES` in `naom_scraper/core.py`.
